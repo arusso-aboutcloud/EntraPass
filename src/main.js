@@ -53,6 +53,9 @@ function getMsalConfig() {
       redirectUri: config.redirectUri || window.location.origin,
     },
     cache: { cacheLocation: 'sessionStorage', storeAuthStateInCookie: false },
+    // MSAL 5.32+ enables the platform broker (WAM / SSO extension) by default.
+    // Opt out: tokens must stay in sessionStorage (see docs/data-architecture.md).
+    system: { allowPlatformBroker: false },
   };
 }
 
